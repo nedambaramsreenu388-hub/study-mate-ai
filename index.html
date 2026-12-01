@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDY MATE AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2>📚 STUDY MATE AI</h2>
+
+            <nav>
+                <button id="nav-dashboard" class="active-nav" onclick="showPage('dashboard')">🏠 Dashboard</button>
+                <button id="nav-assistant" onclick="showPage('assistant')">🤖 AI Assistant</button>
+                <button id="nav-quiz" onclick="showPage('quiz')">📝 AI Quiz</button>
+                <button id="nav-timer" onclick="showPage('timer')">⏱️ Study Timer</button>
+                <button id="nav-notes" onclick="showPage('notes')">📖 AI Notes</button>
+                <button id="nav-summarizer" onclick="showPage('summarizer')">✨ Summarizer</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Welcome to Study Mate AI 👋</h1>
+                <p>Your personal AI learning companion — learn faster, practice smarter.</p>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active">
+                <h2>Student Dashboard</h2>
+                <p>Choose a tool below to start your study session.</p>
+
+                <div class="cards">
+                    <div class="card" onclick="showPage('assistant')">
+                        <h3>🤖 AI Assistant</h3>
+                        <p>Ask doubts and get simple, clear explanations instantly.</p>
+                    </div>
+
+                    <div class="card" onclick="showPage('quiz')">
+                        <h3>📝 AI Quiz</h3>
+                        <p>Test your knowledge with interactive MCQs and live scoring.</p>
+                    </div>
+
+                    <div class="card" onclick="showPage('timer')">
+                        <h3>⏱️ Study Timer</h3>
+                        <p>Stay focused with a 25-minute Pomodoro study timer.</p>
+                    </div>
+
+                    <div class="card" onclick="showPage('notes')">
+                        <h3>📖 AI Notes</h3>
+                        <p>Generate structured study notes and export as PDF or TXT.</p>
+                    </div>
+
+                    <div class="card" onclick="showPage('summarizer')">
+                        <h3>✨ Summarizer</h3>
+                        <p>Turn long paragraphs into quick, easy-to-revise key points.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI ASSISTANT -->
+            <section id="assistant" class="page">
+                <h2>🤖 AI Study Assistant</h2>
+                <p>Ask any subject question in simple language.</p>
+
+                <div class="tool-box">
+                    <div id="chatBox" class="chat-box">
+                        <div class="bot-message">
+                            Hello! 👋 I am Study Mate AI. Ask me anything about your studies!
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <input id="chatInput" type="text" placeholder="Type your question here...">
+                        <button onclick="sendMessage()">Send ✨</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI QUIZ -->
+            <section id="quiz" class="page">
+                <h2>📝 AI Quiz Generator</h2>
+                <p>Enter any topic to generate 5 interactive multiple-choice questions.</p>
+
+                <div class="tool-box">
+                    <div class="inline-form">
+                        <input id="quizTopic" type="text" placeholder="e.g., Data Structures, Photosynthesis, Python...">
+                        <button onclick="generateQuiz()">Generate Quiz</button>
+                    </div>
+                    <div id="quizResult"></div>
+                </div>
+            </section>
+
+            <!-- STUDY TIMER -->
+            <section id="timer" class="page">
+                <h2>⏱️ Focus Study Timer</h2>
+                <p>Use the Pomodoro method: 25 minutes focused study, 5 minutes break.</p>
+
+                <div class="timer-card">
+                    <span style="font-size: 0.9rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Focus Session</span>
+                    <h1 id="timerDisplay">25:00</h1>
+
+                    <div class="timer-buttons">
+                        <button onclick="startTimer()">▶ Start</button>
+                        <button onclick="pauseTimer()">⏸ Pause</button>
+                        <button onclick="resetTimer()">↺ Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI NOTES -->
+            <section id="notes" class="page">
+                <h2>📖 AI Notes Generator</h2>
+                <p>Create neat exam-ready notes and download them anytime.</p>
+
+                <div class="tool-box">
+                    <div class="inline-form">
+                        <input id="notesTopic" type="text" placeholder="Enter topic for notes...">
+                        <button onclick="generateNotes()">Generate Notes</button>
+                    </div>
+
+                    <div id="noteActions" style="display: none; margin-bottom: 14px; gap: 10px;">
+                        <button onclick="downloadNotesTXT()" style="background: #0f766e;">📄 Download TXT</button>
+                        <button onclick="downloadNotesPDF()" style="background: #dc2626;">📕 Download PDF</button>
+                    </div>
+
+                    <div id="notesResult"></div>
+                </div>
+            </section>
+
+            <!-- SUMMARIZER -->
+            <section id="summarizer" class="page">
+                <h2>✨ AI Summarizer</h2>
+                <p>Paste long study material or articles to extract key points.</p>
+
+                <div class="tool-box">
+                    <textarea id="summaryText" placeholder="Paste your study notes or textbook paragraph here..."></textarea>
+                    <button onclick="summarizeText()">Summarize Content</button>
+                    <div id="summaryResult"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
